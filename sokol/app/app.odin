@@ -2241,6 +2241,10 @@ Android_Desc :: struct {
     native_event_cb : proc "c" (a0: rawptr) -> bool,
 }
 
+X11_Desc :: struct {
+    native_event_cb : proc "c" (a0: rawptr) -> bool,
+}
+
 Desc :: struct {
     init_cb : proc "c" (),
     frame_cb : proc "c" (),
@@ -2277,6 +2281,7 @@ Desc :: struct {
     html5 : Html5_Desc,
     ios : Ios_Desc,
     android : Android_Desc,
+    x11 : X11_Desc,
 }
 
 /*
