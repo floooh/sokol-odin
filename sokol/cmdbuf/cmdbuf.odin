@@ -126,6 +126,8 @@ package sokol_cmdbuf
         scb_apply_pipeline(cb, pip);
         scb_apply_bindings(cb, &(sg_bindings){ ... });
         scb_apply_uniforms(cb, ub_slot, &(sg_range){ ... });
+        scb_apply_stencil_ref(cb, ref);
+        scb_apply_blend_color(cb, color);
         scb_draw(cb, base_element, num_elements, num_instances);
         scb_draw_ex(cb, base_element, num_elements, num_instances, base_vertex, base_instance);
         scb_draw_indirect(cb, buf, offset);
@@ -357,6 +359,10 @@ foreign sokol_cmdbuf_clib {
     apply_bindings :: proc(cb: Cmdbuf, #by_ptr bindings: sg.Bindings)  ---
     // record apply uniforms command
     apply_uniforms :: proc(cb: Cmdbuf, #any_int ub_slot: c.int, #by_ptr data: sg.Range)  ---
+    // record apply stencil-ref command
+    apply_stencil_ref :: proc(cb: Cmdbuf, sref: u8)  ---
+    // record apply blend-color command
+    apply_blend_color :: proc(cb: Cmdbuf, color: sg.Color)  ---
     // record draw command
     draw :: proc(cb: Cmdbuf, #any_int base_element: c.int, #any_int num_elements: c.int, #any_int num_instances: c.int)  ---
     // record draw-ex command

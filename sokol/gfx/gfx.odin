@@ -299,6 +299,15 @@ package sokol_gfx
         Note that sg_begin_pass() will reset both the viewport and scissor
         rectangles to cover the entire framebuffer.
 
+    --- to set dynamic state (stencil-ref or blend-color)
+
+            sg_apply_stencil_ref(uint8_t sref)
+            sg_apply_blend_color(sg_color color)
+
+        Those must be called in a render pass and will change the stencil-ref
+        or blend-color of the last sg_apply_pipeline(). The next
+        sg_apply_pipeline() will then overwrite the dynamic state again.
+
     --- to populate immutable buffers and images after creation, call:
 
             sg_write_buffer_unsealed(const sg_write_buffer_desc* desc)
@@ -514,7 +523,11 @@ package sokol_gfx
 
         sg_apply_viewport[f]
         sg_apply_scissor_rect[f]
+        sg_apply_stencil_ref
+        sg_apply_blend_color
         sg_draw
+        sg_draw_ex
+        sg_draw_indirect
 
     The following function may be called inside a render- or compute-pass, but
     not outside a pass:
@@ -853,13 +866,18 @@ package sokol_gfx
         sg_apply_bindings()
         sg_apply_uniforms()
         sg_dispatch()
+        sg_dispatch_indirect()
 
     The following functions are disallowed inside a compute pass
     and will cause validation layer errors:
 
         sg_apply_viewport[f]()
         sg_apply_scissor_rect[f]()
+        sg_apply_stencil_ref()
+        sg_apply_blend_color()
         sg_draw()
+        sg_draw_ex()
+        sg_draw_indirect()
 
     Only special 'compute shaders' and 'compute pipelines' can be used in
     compute passes. A compute shader only has a compute-function instead
@@ -2611,6 +2629,8 @@ foreign sokol_gfx_clib {
     apply_pipeline :: proc(pip: Pipeline)  ---
     apply_bindings :: proc(#by_ptr bindings: Bindings)  ---
     apply_uniforms :: proc(#any_int ub_slot: c.int, #by_ptr data: Range)  ---
+    apply_stencil_ref :: proc(sref: u8)  ---
+    apply_blend_color :: proc(color: Color)  ---
     draw :: proc(#any_int base_element: c.int, #any_int num_elements: c.int, #any_int num_instances: c.int)  ---
     draw_ex :: proc(#any_int base_element: c.int, #any_int num_elements: c.int, #any_int num_instances: c.int, #any_int base_vertex: c.int, #any_int base_instance: c.int)  ---
     draw_indirect :: proc(buf: Buffer, #any_int offset: c.int)  ---
@@ -5450,6 +5470,8 @@ Frame_Stats :: struct {
     num_apply_viewport : u32,
     num_apply_scissor_rect : u32,
     num_apply_pipeline : u32,
+    num_apply_stencil_ref : u32,
+    num_apply_blend_color : u32,
     num_apply_bindings : u32,
     num_apply_uniforms : u32,
     num_draw : u32,
@@ -5997,6 +6019,12 @@ Log_Item :: enum i32 {
     VALIDATE_AU_PIPELINE_SHADER_ALIVE,
     VALIDATE_AU_PIPELINE_SHADER_VALID,
     VALIDATE_AU_SIZE,
+    VALIDATE_ASREF_RENDERPASS_EXPECTED,
+    VALIDATE_ASREF_NO_PIPELINE,
+    VALIDATE_ASREF_PIPELINE_ALIVE,
+    VALIDATE_ABC_RENDERPASS_EXPECTED,
+    VALIDATE_ABC_NO_PIPELINE,
+    VALIDATE_ABC_PIPELINE_ALIVE,
     VALIDATE_DRAW_RENDERPASS_EXPECTED,
     VALIDATE_DRAW_BASEELEMENT_GE_ZERO,
     VALIDATE_DRAW_NUMELEMENTS_GE_ZERO,
