@@ -6,7 +6,7 @@ To include sokol in your project you can copy the [sokol](sokol/) directory.
 
 ## BUILD
 
-Supported platforms are: Windows, macOS, Linux (with X11)
+Supported platforms are: Windows, macOS, Linux (with X11), Android
 
 On Linux install the following packages: libglu1-mesa-dev, mesa-common-dev, xorg-dev, libpulse-dev
 (or generally: the dev packages required for X11, GL and PulseAudio development)
@@ -59,6 +59,8 @@ On Linux install the following packages: libglu1-mesa-dev, mesa-common-dev, xorg
     - macOS: Metal
     - Windows: D3D11
     - Linux: GL
+
+   - Android: GL (GLES3)
 
     To force the GL backend on macOS or Windows, build with ```-define:SOKOL_USE_GL=true```:
 

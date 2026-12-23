@@ -316,6 +316,14 @@ when ODIN_OS == .Windows {
             }
         }
     }
+} else when ODIN_PLATFORM_SUBTARGET == .Android {
+    when ODIN_ARCH == .arm64 {
+        when DEBUG { foreign import sokol_cmdbuf_clib { "sokol_cmdbuf_android_arm64_gl_debug.a" } }
+        else       { foreign import sokol_cmdbuf_clib { "sokol_cmdbuf_android_arm64_gl_release.a" } }
+    } else when ODIN_ARCH == .amd64 {
+        when DEBUG { foreign import sokol_cmdbuf_clib { "sokol_cmdbuf_android_x64_gl_debug.a" } }
+        else       { foreign import sokol_cmdbuf_clib { "sokol_cmdbuf_android_x64_gl_release.a" } }
+    }
 } else when ODIN_OS == .Linux {
     when USE_DLL {
         when DEBUG { foreign import sokol_cmdbuf_clib { "sokol_cmdbuf_linux_x64_gl_debug.so" } }
